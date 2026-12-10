@@ -1,0 +1,17 @@
+{
+  "name": "Jeellakunta Smart Village",
+  "short_name": "Jeellakunta",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4eb",
+  "theme_color": "#173f32",
+  "description": "Digital public services for Jeellakunta village.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
