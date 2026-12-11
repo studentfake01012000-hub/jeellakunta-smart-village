@@ -34,9 +34,9 @@ function applyLanguage(lang){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;
  while(node=walker.nextNode()){
-  const raw=node.nodeValue, key=raw.trim();
+  let raw=node.nodeValue;if(originalText.has(node))raw=originalText.get(node);const key=raw.trim();
   if(!key) continue;
-  if(lang==='en'){if(originalText.has(node))node.nodeValue=originalText.get(node);continue}
+  if(lang==='en'){if(originalText.has(node))node.nodeValue=raw;continue}
   if(Object.prototype.hasOwnProperty.call(dict,key)){
    if(!originalText.has(node))originalText.set(node,raw);
    const lead=raw.match(/^\s*/)?.[0]||'',trail=raw.match(/\s*$/)?.[0]||'';
