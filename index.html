@@ -40,7 +40,7 @@ function applyLanguage(lang){
   if(Object.prototype.hasOwnProperty.call(dict,key)){
    if(!originalText.has(node))originalText.set(node,raw);
    const lead=raw.match(/^\s*/)?.[0]||'',trail=raw.match(/\s*$/)?.[0]||'';
-   node.nodeValue=lead+dict[key]+trail;
+   const translated=lead+dict[key]+trail;if(node.nodeValue!==translated)node.nodeValue=translated;
   }
  }
  document.querySelectorAll('input,textarea,option').forEach(el=>{
