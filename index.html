@@ -26,7 +26,7 @@ try{({createClient}=await import('https://esm.sh/@supabase/supabase-js@2'))}
 catch(primaryError){try{({createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'))}
 catch(fallbackError){showRuntimeStatus('The secure database service could not load. Please refresh later or contact the portal administrator.');throw fallbackError}}
 const db=createClient('https://cqyjqzlmcavbjfgmouyr.supabase.co','sb_publishable_1dKFjar_KtOJTonfo5Opkw_BYklWzkS');
-const $=id=>document.getElementById(id);let user=null,profile=null,signup=true,setupState={president_activated:false,setup_complete:false,wards_assigned:0};
+let user=null,profile=null,signup=true,setupState={president_activated:false,setup_complete:false,wards_assigned:0};
 const statusLabels={en:{pending:'Pending',in_progress:'In progress',resolved:'Resolved',rejected:'Rejected'},te:{pending:'పెండింగ్‌లో ఉంది',in_progress:'పని జరుగుతోంది',resolved:'పరిష్కరించబడింది',rejected:'తిరస్కరించబడింది'},hi:{pending:'लंबित',in_progress:'कार्य प्रगति पर',resolved:'समाधान हो गया',rejected:'अस्वीकृत'}};const statusLabel=s=>statusLabels[$('lang').value]?.[s]||s;
 function modal(id,on){$(id).classList.toggle('show',on)}function message(id,s){$(id).textContent=s;$(id).style.display='block'}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const translations={
