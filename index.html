@@ -55,6 +55,7 @@ hi:{
 
 }};
 const originalText=new WeakMap();
+const originalAttributes=new WeakMap();
 function applyLanguage(lang){
  const dict=translations[lang]||{};
  document.title=lang==='te'?'జీళ్ళకుంట | స్మార్ట్ విలేజ్':lang==='hi'?'जील्लाकुंटा | स्मार्ट विलेज':'Jeellakunta | Smart Village';
@@ -68,7 +69,15 @@ function applyLanguage(lang){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
  while(node=walker.nextNode()){const raw=originalText.has(node)?originalText.get(node):node.nodeValue;if(!raw.trim())continue;if(!originalText.has(node))originalText.set(node,raw);const translated=translate(raw);if(node.nodeValue!==translated)node.nodeValue=translated}
  document.querySelectorAll('input,textarea,option,button,[title],[aria-label]').forEach(el=>{
-  for(const attr of ['placeholder','title','aria-label','value']){if(!el.hasAttribute(attr))continue;const store='original'+attr.charAt(0).toUpperCase()+attr.slice(1);if(!el.dataset[store])el.dataset[store]=el.getAttribute(attr);el.setAttribute(attr,translate(el.dataset[store]))}
+  try{
+   let saved=originalAttributes.get(el);
+   if(!saved){saved=Object.create(null);originalAttributes.set(el,saved)}
+   for(const attr of ['placeholder','title','aria-label','value']){
+    if(!el.hasAttribute(attr))continue;
+    if(!Object.prototype.hasOwnProperty.call(saved,attr))saved[attr]=el.getAttribute(attr)||'';
+    el.setAttribute(attr,translate(saved[attr]));
+   }
+  }catch(attributeError){console.error('Jeellakunta language attribute translation failed:',attributeError)}
  });
  document.documentElement.lang=lang;
 }
