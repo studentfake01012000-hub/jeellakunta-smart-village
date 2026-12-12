@@ -19,8 +19,8 @@
 <script type="module">
 const $=id=>document.getElementById(id);
 function showRuntimeStatus(text){const n=$('runtimeStatus');if(n){n.textContent=text;n.hidden=false}}
-window.addEventListener('error',()=>showRuntimeStatus('A page component failed to load. Refresh the page; if the problem continues, contact the village portal administrator.'));
-window.addEventListener('unhandledrejection',e=>{console.error('Unhandled portal action error:',e.reason);showRuntimeStatus('A request could not be completed. Please check your connection and try again. If it repeats, contact the portal administrator.')});
+window.addEventListener('error',e=>{console.error('Portal runtime error:',e.message,e.filename,e.lineno,e.colno,e.error);showRuntimeStatus('Portal error: '+(e.message||'Unknown JavaScript error')+(e.lineno?' (line '+e.lineno+')':'')+'. Please send this message to the administrator.')});
+window.addEventListener('unhandledrejection',e=>{const reason=e.reason;console.error('Unhandled portal action error:',reason);showRuntimeStatus('Portal request error: '+(reason?.message||String(reason)||'Unknown error')+'. Please send this message to the administrator.')});
 let createClient;
 try{({createClient}=await import('https://esm.sh/@supabase/supabase-js@2'))}
 catch(primaryError){try{({createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'))}
