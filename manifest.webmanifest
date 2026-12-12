@@ -4,15 +4,16 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#075b36",
-  "description": "Digital public services for Jeellakunta village.",
+  "orientation": "portrait-primary",
+  "background_color": "#fffefa",
+  "theme_color": "#173f32",
+  "description": "Village information, citizen services and development updates for Jeellakunta.",
   "icons": [
     {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
