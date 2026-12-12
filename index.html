@@ -1,5 +1,113 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f32"><link rel="manifest" href="/manifest.webmanifest"><title>Jeellakunta | Smart Village</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><style>
-:root{--g:#173f32;--g2:#245847;--c:#f6f4eb;--p:#fffef9;--gold:#b69752;--ink:#202a25;--muted:#6c766f;--line:#e5e5d9}*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}.top{background:var(--g);color:#e8e6d9;padding:10px max(24px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;font-size:12px}.nav{height:78px;background:var(--p);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;gap:12px;align-items:center}.seal{height:44px;width:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}.brand b{display:block;font:700 19px 'Playfair Display';color:var(--g)}.brand small{color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.links{display:flex;align-items:center;gap:24px;font-size:13px}.links a{color:#48554d;text-decoration:none}.btn{border:0;border-radius:4px;padding:12px 18px;background:var(--g);color:white;cursor:pointer;font-weight:600}.btn.gold{background:var(--gold);color:#1f2d24}.btn.line{background:transparent;color:var(--g);border:1px solid #aebbb0}.hero .btn.line{color:#fff;border-color:#c7d6ca;background:transparent}.btn:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d3b978;outline-offset:3px}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.hero{background:var(--g);color:white;padding:82px 24px 75px}.hero-in{max-width:1160px;margin:auto}.eyebrow{color:#d3b978;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}.hero h1{font:600 clamp(40px,5vw,66px)/1.08 'Playfair Display';max-width:720px;margin:20px 0}.hero p{color:#d2ded5;line-height:1.8;max-width:570px;font-size:16px}.actions{display:flex;gap:12px;margin-top:28px}.stats{max-width:1160px;margin:-25px auto 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--p);border:1px solid var(--line);position:relative}.stat{padding:23px 30px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font:700 30px 'Playfair Display';color:var(--g);display:block}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.section{max-width:1160px;margin:72px auto;padding:0 24px}.section h2{font:600 34px 'Playfair Display';color:var(--g);margin:8px 0}.sub{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}.tile,.panel,.work{background:var(--p);border:1px solid var(--line);padding:25px}.symbol{width:42px;height:42px;background:#edf1e9;color:var(--g);display:grid;place-items:center;border-radius:50%;font-size:20px}.tile h3,.work h3{font:600 19px 'Playfair Display';color:var(--g);margin:18px 0 8px}.tile p,.work p{color:var(--muted);font-size:13px;line-height:1.7}.band{background:#e9ecdf;padding:52px 24px}.bandin{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:25px}.band h2{font:600 30px 'Playfair Display';color:var(--g);margin:0 0 8px}.band p{color:var(--muted)}footer{background:#122f26;color:#dbe2d8;padding:45px 24px;margin-top:65px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot small{color:#aab9ad}.modal{display:none;position:fixed;inset:0;background:#091a13a8;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(520px,100%);background:var(--p);padding:28px;max-height:90vh;overflow:auto}.dialog h2{font:600 27px 'Playfair Display';color:var(--g);margin:0 0 18px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);background:white;border-radius:3px}.field textarea{min-height:100px}.msg{display:none;background:#edf1e9;color:var(--g);padding:10px;font-size:13px}.row{display:flex;gap:10px}.row>*{flex:1}.dash{max-width:1160px;margin:40px auto;padding:0 24px;display:none}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#edf1e9;color:var(--g)}@media(max-width:760px){.links a{display:none}.nav{height:70px}.hero{padding:58px 22px}.stats{margin:0;grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px}.grid{grid-template-columns:1fr}.section{margin:52px auto}.bandin{display:block}.band .btn{margin-top:15px}.brand b{font-size:16px}}
+:root{
+  --forest:#173f32;--forest-deep:#102f26;--forest-soft:#285b48;
+  --ivory:#f5f3eb;--paper:#fffefa;--gold:#c2a15b;--gold-pale:#e7d9b5;
+  --ink:#202923;--muted:#68736c;--line:#dedfd5;--sage:#e8ece3;
+  --shadow:0 18px 55px rgba(24,48,37,.09);--content:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+.top{min-height:38px;background:var(--forest-deep);color:#e5e9df;padding:10px max(28px,calc((100% - var(--content))/2));display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:11px;letter-spacing:.035em}
+.nav{height:88px;background:rgba(255,254,250,.97);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100% - var(--content))/2));border-bottom:1px solid rgba(31,57,43,.1);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:13px;align-items:center;text-decoration:none;min-width:0}
+.seal{height:48px;width:48px;flex:0 0 48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;background:linear-gradient(145deg,#fffefa,#f0ecdf);box-shadow:inset 0 0 0 4px #fffefa}
+.brand b{display:block;font:700 18px 'DM Sans',sans-serif;letter-spacing:.11em;color:var(--forest)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
+.links{display:flex;align-items:center;gap:30px;font-size:13px}
+.links a{color:#425149;text-decoration:none;position:relative;padding:8px 0}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:var(--gold);transition:right .2s ease}
+.links a:hover:after{right:0}
+.links select{border:1px solid var(--line);background:var(--paper);padding:10px 28px 10px 11px;color:var(--ink);border-radius:2px}
+.btn{border:1px solid transparent;border-radius:3px;padding:13px 19px;background:var(--forest);color:#fff;cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.01em;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.btn:hover:not(:disabled){background:var(--forest-soft);transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#17271e;border-color:var(--gold)}
+.btn.gold:hover:not(:disabled){background:#d0b36f}
+.btn.line{background:transparent;color:var(--forest);border-color:#9eafa2}
+.btn.line:hover:not(:disabled){background:#edf1eb;border-color:var(--forest)}
+.hero .btn.line{color:#fff;border-color:rgba(255,255,255,.58);background:transparent}
+.hero .btn.line:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:100px 28px 112px;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;right:-8%;top:-42%;width:min(67vw,900px);aspect-ratio:1;border:1px solid rgba(223,211,170,.15);border-radius:50%;box-shadow:0 0 0 48px rgba(223,211,170,.035),0 0 0 112px rgba(223,211,170,.025),0 0 0 190px rgba(223,211,170,.018)}
+.hero:after{content:"";position:absolute;z-index:-1;right:9%;top:14%;width:min(33vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(196,166,99,.16),rgba(196,166,99,.035) 48%,transparent 70%);border:1px solid rgba(224,209,163,.22)}
+.hero-in{max-width:var(--content);margin:auto;position:relative;z-index:1}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:700}
+.hero h1{font:600 clamp(42px,5.4vw,72px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em;max-width:760px;margin:22px 0 20px;text-wrap:balance}
+.hero p{color:#d7e1d9;line-height:1.85;max-width:560px;font-size:15px;margin:0}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:32px}
+.actions .btn{min-height:48px;padding-inline:21px}
+#firstPresidentSetup,#wardRegistrationHome{font-size:12px}
+.stats{max-width:var(--content);margin:-34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border:1px solid var(--line);position:relative;z-index:2;box-shadow:var(--shadow)}
+.stat{padding:25px 34px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{font:600 34px 'Playfair Display',Georgia,serif;color:var(--forest);display:block;letter-spacing:-.03em}
+.stat span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;margin-top:4px}
+.section{max-width:var(--content);margin:92px auto;padding:0 28px}
+.section h2{font:600 clamp(28px,3vw,38px)/1.2 'Playfair Display',Georgia,serif;color:var(--forest);margin:10px 0 9px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;line-height:1.75}
+.grid{display:grid;grid-template-columns:1.15fr .925fr .925fr;gap:14px;margin-top:30px}
+.tile,.panel,.work{background:var(--paper);border:1px solid var(--line);padding:27px;box-shadow:0 5px 20px rgba(24,48,37,.025)}
+.tile{min-height:220px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.tile:hover{transform:translateY(-4px);border-color:#c7cbbd;box-shadow:var(--shadow)}
+.symbol{width:42px;height:42px;background:var(--sage);color:var(--forest);display:grid;place-items:center;border-radius:2px;font-size:20px}
+.tile h3,.work h3{font:600 19px 'Playfair Display',Georgia,serif;color:var(--forest);margin:22px 0 8px}
+.tile p,.work p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:0}
+.band{background:#e7ebe2;padding:57px 28px;border-top:1px solid #dfe4da;border-bottom:1px solid #dfe4da}
+.bandin{max-width:var(--content);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.band h2{font:600 clamp(25px,3vw,34px)/1.2 'Playfair Display',Georgia,serif;color:var(--forest);margin:0 0 8px}
+.band p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+#noticesList,#worksList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work{min-height:130px}
+footer{background:var(--forest-deep);color:#dbe4dc;padding:56px 28px 44px;margin-top:84px}
+.foot{max-width:var(--content);margin:auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot small{color:#aebdb2;line-height:1.8}
+footer .brand b{color:#fff!important;font-size:15px;letter-spacing:.06em}
+footer .seal{background:transparent}
+.modal{display:none;position:fixed;inset:0;background:rgba(7,22,16,.72);z-index:100;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.modal.show{display:flex}
+.dialog{width:min(540px,100%);background:var(--paper);padding:32px;max-height:90vh;overflow:auto;box-shadow:0 25px 90px rgba(0,0,0,.24);border-top:3px solid var(--gold)}
+.dialog h2{font:600 27px/1.2 'Playfair Display',Georgia,serif;color:var(--forest);margin:0 0 18px}
+.field{margin:14px 0}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#33443a}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid #d9ddd3;background:#fff;border-radius:2px;color:var(--ink);min-height:46px}
+.field textarea{min-height:112px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest);outline:2px solid rgba(23,63,50,.12)}
+.msg{display:none;background:#edf1e9;color:var(--forest);padding:12px 14px;font-size:13px;line-height:1.6;border-left:3px solid var(--gold)}
+.row{display:flex;gap:12px}
+.row>*{flex:1;min-width:0}
+.dash{max-width:var(--content);margin:48px auto;padding:0 28px;display:none}
+.dash h2{letter-spacing:-.02em}
+.table{width:100%;border-collapse:collapse;font-size:12px;background:var(--paper)}
+.table th,.table td{text-align:left;padding:14px 13px;border-bottom:1px solid var(--line)}
+.table th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:#f2f3ed}
+.tag{font-size:10px;padding:5px 9px;border-radius:2px;background:#edf1e9;color:var(--forest);font-weight:700}
+.panel{margin-top:18px;overflow-x:auto}
+#presidentPanel h3,#staffPanel h3{color:var(--forest);font-family:'Playfair Display',Georgia,serif}
+#runtimeStatus{border-radius:3px!important}
+@media(min-width:1400px){.hero{padding-top:116px;padding-bottom:126px}}
+@media(max-width:900px){.nav{height:auto;min-height:78px;padding:14px 24px}.links{gap:16px}.hero:after{right:-7%;opacity:.7}.stats{margin-left:24px;margin-right:24px}.section{margin:76px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .tile:first-child{grid-row:span 2}.bandin{align-items:flex-start}}
+@media(max-width:680px){
+ .top{padding:9px 18px;font-size:9px}.top span:last-child{display:none}
+ .nav{padding:12px 18px;gap:10px;align-items:flex-start;flex-wrap:wrap}.brand{gap:9px}.seal{height:40px;width:40px;flex-basis:40px;font-size:18px}.brand b{font-size:15px}.brand small{font-size:8px;letter-spacing:.1em}
+ .links{width:100%;gap:12px;justify-content:space-between;flex-wrap:wrap}.links a{display:none}.links select{flex:1;max-width:125px;padding:9px}
+ .links .btn{padding:10px 14px}
+ .hero{padding:68px 20px 78px}.hero:before{width:125vw;right:-65%;top:-15%}.hero:after{width:58vw;right:-20%;top:36%}
+ .hero h1{font-size:clamp(39px,11vw,56px);max-width:570px;margin-top:18px}.hero p{font-size:14px;max-width:460px}
+ .actions{gap:9px;margin-top:25px}.actions .btn{flex:1 1 100%;text-align:center}.actions #firstPresidentSetup,.actions #wardRegistrationHome{font-size:11px}
+ .stats{margin:0;grid-template-columns:1fr;border-left:0;border-right:0;box-shadow:none}.stat{border-right:0;border-bottom:1px solid var(--line);padding:17px 22px}.stat strong{font-size:28px}
+ .section{margin:60px auto;padding:0 20px}.section h2{font-size:30px}.grid,#noticesList,#worksList{grid-template-columns:1fr;gap:11px;margin-top:22px}.grid .tile:first-child{grid-row:auto}.tile{min-height:0;padding:22px}
+ .band{padding:42px 20px}.bandin{display:block}.band .btn{margin-top:18px}
+ footer{padding:42px 20px 34px;margin-top:60px}.foot{display:grid;grid-template-columns:1fr;gap:24px}
+ .dash{margin:32px auto;padding:0 18px}.dash>div:first-child{align-items:flex-start!important;gap:14px;flex-wrap:wrap}.panel{padding:16px}.table{min-width:560px}
+ .dialog{padding:24px 20px}.dialog h2{font-size:24px}.row{display:block}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style></head><body><div id="runtimeStatus" role="alert" aria-live="assertive" hidden style="position:fixed;z-index:99999;top:12px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));padding:14px 18px;background:#fff2df;color:#653b10;border:1px solid #d8b66d;border-radius:8px;box-shadow:0 8px 30px #0003;font:600 14px/1.5 system-ui"></div>
 <div class="top"><span>జీళ్ళకుంట గ్రామం · JEELLAKUNTA VILLAGE</span><span>A connected village, a stronger tomorrow</span></div>
 <header class="nav"><a class="brand" href="#"><span class="seal">జె</span><span><b>JEELLAKUNTA</b><small>Smart Village · Andhra Pradesh-521227, India</small></span></a><nav class="links"><a href="#services" id="navServices">Services</a><a href="#works" id="navWorks">Development</a><a href="#about" id="navAbout">About</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select><button class="btn" id="login">Resident Login</button></nav></header>
