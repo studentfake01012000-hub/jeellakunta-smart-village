@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { isStrongPassword, isValidEmail, normaliseText } from "./security/validation";
+import { validateEvidence } from "./security/evidence";
 import { requireSupabase, supabaseConfigured } from "./lib/supabase";
 import type { UserRole } from "./types/roles";
 
@@ -107,16 +108,16 @@ export default function App() {
       const subject = normaliseText(String(form.get("subject") ?? ""), 120);
       const description = normaliseText(String(form.get("description") ?? ""), 2000);
       const category = normaliseText(String(form.get("category") ?? ""), 60);
-      const file = form.get("evidence");
+      const selectedFile = form.get("evidence");
+      const file = selectedFile instanceof File && selectedFile.name ? selectedFile : null;
+      const evidenceError = validateEvidence(file ? { size:file.size, type:file.type } : null);
+      if (evidenceError) throw new Error(evidenceError);
       if (!subject || description.length < 10 || !category) throw new Error("Complete all complaint fields. Description must be at least 10 characters.");
       const wardNo = profile.ward_no;
       if (!wardNo) throw new Error("Your profile does not have a ward assigned. Contact the village office.");
       const { data, error } = await client.from("complaints").insert({ resident_id:profile.id, ward_no:wardNo, subject, category, description }).select("id,reference_no,subject,status,ward_no,created_at").single();
       if (error) throw error;
       if (file instanceof File && file.size > 0) {
-        if (file.size > 25 * 1024 * 1024) throw new Error("Evidence file must be 25 MB or smaller. Your complaint was saved; contact the ward office to attach the file.");
-        const allowed = ["image/jpeg","image/png","image/webp","video/mp4","video/webm","video/quicktime"];
-        if (!allowed.includes(file.type)) throw new Error("Use JPG, PNG, WEBP, MP4, WEBM or MOV evidence.");
         const ext = file.name.split(".").pop()?.toLowerCase() || "bin";
         const path = `${profile.id}/${data.id}/${crypto.randomUUID()}.${ext}`;
         const { error: uploadError } = await client.storage.from("complaint-evidence").upload(path, file, { contentType:file.type, upsert:false });
