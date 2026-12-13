@@ -21,7 +21,11 @@ describe("complaint evidence validation", () => {
       .toMatch(/JPG, PNG, WEBP, MP4, WEBM or MOV/);
   });
 
-  it("rejects empty or unknown file types", () => {
-    expect(validateEvidence({ size: 0, type: "" })).toMatch(/supported/);
+  it("rejects empty files with a clear empty-file message", () => {
+    expect(validateEvidence({ size: 0, type: "" })).toMatch(/must not be empty/);
+  });
+
+  it("rejects unknown file types with the supported-format message", () => {
+    expect(validateEvidence({ size: 1024, type: "" })).toMatch(/JPG, PNG, WEBP, MP4, WEBM or MOV/);
   });
 });
