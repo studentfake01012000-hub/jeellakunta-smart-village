@@ -88,7 +88,7 @@ export default function App() {
     event.preventDefault(); if (!profile || profile.role !== "resident") return;
     setBusy(true); setMessage("");
     try {
-      const client = requireSupabase(); const form = new FormData(event.currentTarget);
+      const client = requireSupabase(); const formElement = event.currentTarget; const form = new FormData(formElement);
       const subject = normaliseText(String(form.get("subject") ?? ""), 120);
       const description = normaliseText(String(form.get("description") ?? ""), 2000);
       const category = normaliseText(String(form.get("category") ?? ""), 60);
@@ -111,7 +111,7 @@ export default function App() {
         if (updateError) throw new Error(`Complaint saved as ${data.reference_no}, but evidence linking failed.`);
       }
       setComplaints((current) => [data as Complaint, ...current]);
-      event.currentTarget.reset(); setMessage(`${t.success} Reference: ${data.reference_no}`);
+      formElement.reset(); setMessage(`${t.success} Reference: ${data.reference_no}`);
     } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to submit complaint."); }
     finally { setBusy(false); }
   }
