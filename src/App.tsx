@@ -132,15 +132,16 @@ export default function App() {
 
   async function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!profile || profile.role !== "resident") return;
+    const formElement = event.currentTarget;
     setBusy(true); setMessage("");
     try {
-      const form = new FormData(event.currentTarget);
+      const form = new FormData(formElement);
       const category = normaliseText(String(form.get("feedback_category") ?? ""), 60);
       const messageText = normaliseText(String(form.get("feedback_message") ?? ""), 4000);
       if (!category || messageText.length < 5) throw new Error("Choose a category and enter at least five characters.");
       const { error } = await requireSupabase().from("feedback").insert({ resident_id:profile.id, category, message:messageText });
       if (error) throw error;
-      event.currentTarget.reset();
+      formElement.reset();
       setMessage("Feedback sent to the President.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to send feedback."); }
     finally { setBusy(false); }
