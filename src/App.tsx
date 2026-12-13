@@ -31,6 +31,7 @@ export default function App() {
   const [feedbackItems, setFeedbackItems] = useState<FeedbackItem[]>([]);
   const [wards, setWards] = useState<Ward[]>([]);
   const [inviteToken, setInviteToken] = useState("");
+  const [wardInviteInput, setWardInviteInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -174,6 +175,24 @@ export default function App() {
     finally { setBusy(false); }
   }
 
+  async function redeemWardInvite(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!profile || profile.role !== "resident") return;
+    const token = wardInviteInput.trim();
+    if (token.length < 32) { setMessage("Enter the complete one-time invitation token."); return; }
+    setBusy(true); setMessage("");
+    try {
+      const { data, error } = await requireSupabase().rpc("redeem_ward_invite", { p_token:token });
+      if (error) throw error;
+      if (data !== true) throw new Error("Invitation is invalid, expired, already used, or the ward is already assigned.");
+      setWardInviteInput("");
+      setMessage("Ward Member access activated. Please sign out and sign in again to refresh your role.");
+      const { data: refreshed } = await requireSupabase().from("profiles").select("id,full_name,phone,ward_no,role").eq("id",profile.id).maybeSingle();
+      if (refreshed) setProfile(refreshed as Profile);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to redeem ward invitation."); }
+    finally { setBusy(false); }
+  }
+
   async function updateFeedbackStatus(id: string, status: "reviewed" | "closed") {
     setBusy(true);
     try {
@@ -196,6 +215,7 @@ export default function App() {
       <section id="development" className="section soft"><div className="eyebrow">VILLAGE PROGRESS</div><h2>{t.works}</h2><div className="cards">{works.length ? works.map(w=><article className="card" key={w.id}><small>{w.ward_no ? `Ward ${w.ward_no}` : "Village-wide"}</small><h3>{w.title}</h3><p>{w.description}</p><div className="progress"><span style={{width:`${Math.max(0,Math.min(100,w.progress_percent))}%`}} /></div><small>{w.progress_percent}% complete</small></article>) : <p className="muted">{t.noItems}</p>}</div></section>
       <section id="account" className="section account"><div><div className="eyebrow">SECURE CITIZEN SERVICES</div><h2>{profile ? profile.role === "president" ? t.president : profile.role === "ward_member" ? t.wardMember : t.resident : t.account}</h2><p className="muted">{setup ? `${setup.wards_assigned}/8 wards assigned · ${setup.setup_complete ? "Village setup complete" : "Village setup pending"}` : t.loading}</p>
         {session && profile ? <div className="dashboard"><div className="welcome"><b>{profile.full_name}</b><span>{profile.role.replace("_"," ")}{profile.ward_no ? ` · Ward ${profile.ward_no}` : ""}</span></div>{profile.role==="resident" && <form onSubmit={handleComplaint} className="form"><h3>{t.complaint}</h3><label>{t.subject}<input name="subject" maxLength={120} required /></label><label>{t.category}<select name="category" required><option value="">Select category</option>{["Roads","Water supply","Drainage","Street lights","Sanitation","Electricity","Other"].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.details}<textarea name="description" minLength={10} maxLength={2000} required /></label><label>{t.evidence}<input name="evidence" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" /></label><button disabled={busy}>{busy ? t.loading : t.submit}</button></form>}<h3>{t.myComplaints}</h3><div className="table">{complaints.map(c=><div className="table-row" key={c.id}><b>{c.reference_no}</b><span>{c.subject}</span><span className="status">{c.status}</span>{profile.role!=="resident" && <span className="row-actions"><button disabled={busy} onClick={()=>updateComplaintStatus(c.id,"in_progress")}>In progress</button><button disabled={busy} onClick={()=>updateComplaintStatus(c.id,"resolved")}>Resolve</button><button disabled={busy} onClick={()=>updateComplaintStatus(c.id,"rejected")}>Reject</button></span>}</div>)}{!complaints.length && <p className="muted">{t.noItems}</p>}</div>
+        {profile.role==="resident" && <form onSubmit={redeemWardInvite} className="form"><h3>Ward Member invitation</h3><label>One-time invitation token<input value={wardInviteInput} onChange={event=>setWardInviteInput(event.target.value)} minLength={32} maxLength={128} autoComplete="off" /></label><button disabled={busy || wardInviteInput.trim().length<32}>Redeem invitation</button><small className="muted">Only use a token privately issued by the President. A resident account will become a Ward Member account if the invitation is valid.</small></form>}
         {profile.role==="resident" && <form onSubmit={submitFeedback} className="form"><h3>{t.feedback}</h3><label>Category<select name="feedback_category" required><option value="">Select category</option><option>Suggestion</option><option>Appreciation</option><option>Village service</option><option>Other</option></select></label><label>Message<textarea name="feedback_message" minLength={5} maxLength={4000} required /></label><button disabled={busy}>Send feedback to President</button></form>}
         {profile.role==="president" && <><h3>Ward administration</h3><div className="table">{wards.map(w=><div className="table-row" key={w.ward_no}><b>{w.ward_name}</b><span>{w.member_id?"Member assigned":"Vacant"}</span>{!w.member_id && <button disabled={busy} onClick={()=>createWardInvite(w.ward_no)}>Create invite</button>}</div>)}</div>{inviteToken && <div className="invite"><b>One-time ward invitation token</b><code>{inviteToken}</code><button onClick={()=>navigator.clipboard?.writeText(inviteToken)}>Copy token</button><small>Share privately with the selected Ward Member. Do not publish this token.</small></div>}<h3>Citizen feedback</h3><div className="table">{feedbackItems.map(item=><div className="table-row" key={item.id}><b>{item.category}</b><span>{item.message}</span><span>{item.status}</span>{item.status==="new" && <button disabled={busy} onClick={()=>updateFeedbackStatus(item.id,"reviewed")}>Mark reviewed</button>}{item.status!=="closed" && <button disabled={busy} onClick={()=>updateFeedbackStatus(item.id,"closed")}>Close</button>}</div>)}{!feedbackItems.length && <p className="muted">{t.noItems}</p>}</div></>}
         <button className="secondary" onClick={signOut}>{t.signout}</button></div> : <><div className="tabs"><button className={mode==="login"?"active":""} onClick={()=>setMode("login")}>{t.login}</button><button className={mode==="register"?"active":""} onClick={()=>setMode("register")}>{t.register}</button></div><form onSubmit={handleAuth} className="form"><label>{t.email}<input type="email" name="email" autoComplete="email" required /></label><label>{t.password}<input type="password" name="password" autoComplete={mode==="login"?"current-password":"new-password"} required /></label>{mode==="register" && <><label>{t.name}<input name="full_name" maxLength={100} required /></label><label>{t.phone}<input name="phone" inputMode="numeric" maxLength={10} required /></label><label>{t.ward}<select name="ward_no" required><option value="">Select ward</option>{Array.from({length:8},(_,i)=><option key={i+1} value={i+1}>Ward {i+1}</option>)}</select></label></>}<button disabled={busy || !supabaseConfigured}>{busy?t.loading:mode==="login"?t.login:t.register}</button></form>{!setup?.setup_complete && <p className="hint">Resident registration is disabled until the President completes village setup.</p>}</>}
